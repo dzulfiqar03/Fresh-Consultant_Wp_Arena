@@ -94,3 +94,9 @@ assets/{css,js,images}  # CSS, JS, logo & placeholder SVG
 **Pengujian dan perbaikan oleh saya:** 
  - Penyesuaian dan Percobaan Wordpress pada Perangkat sendiri
  - Penyesuaian Header yang memiliki layout yang terdistraksi (Tombolnya Double)
+ - Penambahan Bottom Navigation Bar
+ - Perubahan Header (Duplikasi Tombol Hubungi Kami)
+ - Penambahan Progress Scroll Bar
+ - Perubahan Hero Layout berbasis Carousel Auto Slide
+ - Perubahan Duplikasi pada Overview Detail Sertifikasi
+ - Penyesuaian Readme.md
