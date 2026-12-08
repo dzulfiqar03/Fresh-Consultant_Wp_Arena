@@ -79,6 +79,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .site-header { position: relative; z-index: 60; background: var(--fc-paper); }
 .has-hero .site-header { position: absolute; inset: 0 0 auto 0; background: transparent; color: #fff; }
 .site-header__inner { display: flex; align-items: center; gap: 40px; min-height: 92px; }
+.site-header__bg {
+		position: fixed;
+		inset: 0 0 auto 0;
+		height: 4px;
+		background: orange;
+		transform-origin: left center;
+		transform: scaleX(0);
+		transition: transform 0.2s ease-out;
+		z-index: 50;
+	}
 .site-logo { display: inline-flex; flex: none; }
 .site-logo__img { display: block; height: 52px; width: auto; }
 .site-logo__img.is-white { filter: brightness(0) invert(1); }
@@ -130,11 +140,31 @@ ul { margin: 0; padding: 0; list-style: none; }
 	background-image: linear-gradient(100deg, rgba(0, 15, 46, .82) 0%, rgba(0, 15, 46, .55) 55%, rgba(0, 15, 46, .35) 100%), var(--hero-img, linear-gradient(135deg, #0d2552, #1f4fa8));
 	background-size: cover; background-position: center;
 }
-.fc-hero__inner { padding-block: 150px 82px; }
+.fc-hero__inner { position: relative;
+		z-index: 2;
+		color: #fff;
+		padding: 2rem; }
 .fc-hero__eyebrow { font-size: 17px; font-weight: 500; margin: 0 0 6px; animation: fc-rise .7s .05s both; }
 .fc-hero__title {
 	max-width: 560px; padding-left: 24px; border-left: 8px solid var(--fc-blue);
 	font-size: clamp(26px, 3.4vw, 34px); font-weight: 700; line-height: 1.2; animation: fc-rise .7s .15s both;
+}
+
+.fc-hero .slide {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+	transition: opacity 0.5s ease-in-out;
+	display: flex;
+	align-items: center;
+}
+.fc-hero .slide::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.45);
+	z-index: 1;
 }
 
 .fc-filter { padding: 56px 0 8px; }
@@ -388,6 +418,21 @@ a.fc-page--nav:hover { background: var(--fc-blue-dark); color: #fff; }
 .js .fc-grid .fc-card.is-in { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease, box-shadow .2s; }
 .js .fc-grid .fc-card.is-in:hover { transform: translateY(-3px); }
 
+.btmNav {
+	position: fixed;
+	bottom: 1.5rem;
+	right: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	transition: transform 0.5s ease-in-out;
+	z-index: 50;
+	background: rgba(255, 255, 255, 0.9);
+	border-radius: 100px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+	padding: 0.25rem 0.5rem 0.25rem 0.5rem;
+}
+	
 @keyframes fc-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes fc-drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes fc-spin { to { transform: rotate(360deg); } }

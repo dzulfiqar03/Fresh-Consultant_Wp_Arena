@@ -1,4 +1,5 @@
 <?php
+
 /** Detail pelatihan. */
 get_header();
 
@@ -15,11 +16,21 @@ $check = function ($items) {
 };
 
 $tabs = [['overview', 'Overview']];
-if ($m['modules'])      { $tabs[] = ['kurikulum', 'Kurikulum']; }
-if ($m['requirements']) { $tabs[] = ['persyaratan', 'Persyaratan']; }
-if ($m['facilities'])   { $tabs[] = ['fasilitas', 'Fasilitas']; }
-if ($m['methods'])      { $tabs[] = ['metode', 'Training Method']; }
-if ($m['schedule'])     { $tabs[] = ['jadwal', 'Jadwal']; }
+if ($m['modules']) {
+	$tabs[] = ['kurikulum', 'Kurikulum'];
+}
+if ($m['requirements']) {
+	$tabs[] = ['persyaratan', 'Persyaratan'];
+}
+if ($m['facilities']) {
+	$tabs[] = ['fasilitas', 'Fasilitas'];
+}
+if ($m['methods']) {
+	$tabs[] = ['metode', 'Training Method'];
+}
+if ($m['schedule']) {
+	$tabs[] = ['jadwal', 'Jadwal'];
+}
 ?>
 
 <article <?php post_class('fc-single'); ?>>
@@ -28,7 +39,8 @@ if ($m['schedule'])     { $tabs[] = ['jadwal', 'Jadwal']; }
 			<div class="fc-single-hero__text">
 				<h1><?php the_title(); ?></h1>
 				<?php if ($m['badge']) : ?>
-					<p class="fc-note"><?php echo fc_icon('check-circle', 18); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php echo esc_html($m['badge']); ?></span></p>
+					<p class="fc-note"><?php echo fc_icon('check-circle', 18); // phpcs:ignore WordPress.Security.EscapeOutput 
+										?> <span><?php echo esc_html($m['badge']); ?></span></p>
 				<?php endif; ?>
 				<a class="btn btn--primary" href="#daftar">Daftar Pelatihan Sekarang</a>
 			</div>
@@ -47,11 +59,14 @@ if ($m['schedule'])     { $tabs[] = ['jadwal', 'Jadwal']; }
 	<section class="fc-metabar" aria-label="Ringkasan pelatihan">
 		<div class="fc-container fc-metabar__grid">
 			<?php if ($m['date']) : ?>
-				<div class="fc-metabar__item"><?php echo fc_icon('calendar', 20); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html($m['date']); ?></span></div>
+				<div class="fc-metabar__item"><?php echo fc_icon('calendar', 20); // phpcs:ignore WordPress.Security.EscapeOutput 
+												?><span><?php echo esc_html($m['date']); ?></span></div>
 			<?php endif; ?>
-			<div class="fc-metabar__item"><?php echo fc_icon('book', 20); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html($m['method_label']); ?></span></div>
+			<div class="fc-metabar__item"><?php echo fc_icon('book', 20); // phpcs:ignore WordPress.Security.EscapeOutput 
+											?><span><?php echo esc_html($m['method_label']); ?></span></div>
 			<?php if ($m['city']) : ?>
-				<div class="fc-metabar__item"><?php echo fc_icon('map-pin', 20); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html($m['city']); ?></span></div>
+				<div class="fc-metabar__item"><?php echo fc_icon('map-pin', 20); // phpcs:ignore WordPress.Security.EscapeOutput 
+												?><span><?php echo esc_html($m['city']); ?></span></div>
 			<?php endif; ?>
 		</div>
 	</section>
@@ -78,9 +93,12 @@ if ($m['schedule'])     { $tabs[] = ['jadwal', 'Jadwal']; }
 						<div class="fc-acc is-open">
 							<button class="fc-acc__head" type="button" aria-expanded="true">
 								<span><?php echo esc_html($g['title']); ?></span>
-								<?php echo fc_icon('chevron-up', 20, 'fc-acc__chev'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+								<?php echo fc_icon('chevron-up', 20, 'fc-acc__chev'); // phpcs:ignore WordPress.Security.EscapeOutput 
+								?>
 							</button>
-							<div class="fc-acc__panel"><div class="fc-acc__inner"><?php $check($g['items']); ?></div></div>
+							<div class="fc-acc__panel">
+								<div class="fc-acc__inner"><?php $check($g['items']); ?></div>
+							</div>
 						</div>
 					<?php endforeach; ?>
 				</section>
@@ -112,7 +130,13 @@ if ($m['schedule'])     { $tabs[] = ['jadwal', 'Jadwal']; }
 					<h2>Jadwal Pelatihan Tersedia</h2>
 					<div class="fc-table-wrap">
 						<table class="fc-table">
-							<thead><tr><th scope="col">Tanggal</th><th scope="col">Tempat</th><th scope="col">Kota</th></tr></thead>
+							<thead>
+								<tr>
+									<th scope="col">Tanggal</th>
+									<th scope="col">Tempat</th>
+									<th scope="col">Kota</th>
+								</tr>
+							</thead>
 							<tbody>
 								<?php foreach ($m['schedule'] as $row) : ?>
 									<tr>
@@ -158,7 +182,7 @@ if (count($related) < 3) {
 	]));
 }
 if ($related) :
-	?>
+?>
 	<section class="fc-section fc-section--soft fc-related">
 		<div class="fc-container">
 			<h2 class="fc-section__title">Pelatihan yang Mungkin Anda Butuhkan</h2>

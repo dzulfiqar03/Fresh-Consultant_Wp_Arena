@@ -51,63 +51,6 @@ $currentSlide = 0;
 	<?php endforeach; ?>
 </section>
 
-<style>
-	.fc-hero {
-		position: relative;
-		width: 100%;
-		min-height: 500px;
-		overflow: hidden;
-	}
-	.fc-hero .slide {
-		position: absolute;
-		inset: 0;
-		background-size: cover;
-		background-position: center;
-		transition: opacity 0.5s ease-in-out;
-		display: flex;
-		align-items: center;
-	}
-	.fc-hero .slide::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background: rgba(0, 0, 0, 0.45);
-		z-index: 1;
-	}
-	.fc-hero__inner {
-		position: relative;
-		z-index: 2;
-		color: #fff;
-		padding: 2rem;
-	}
-</style>
-
-<script>
-	document.addEventListener('DOMContentLoaded', () => {
-		const slides = document.querySelectorAll('.fc-hero .slide');
-		const totalSlides = slides.length;
-		let currentSlide = 0;
-
-		if (totalSlides <= 1) return;
-
-		const showSlide = (index) => {
-			currentSlide = index;
-			slides.forEach((slide, i) => {
-				slide.style.opacity = i === currentSlide ? '1' : '0';
-				slide.style.zIndex = i === currentSlide ? '10' : '0';
-			});
-		};
-
-		const nextSlide = () => {
-			currentSlide = (currentSlide + 1) % totalSlides;
-			showSlide(currentSlide);
-		};
-
-		setInterval(nextSlide, 5000);
-	});
-</script>
-
-
 <section class="fc-filter">
 	<div class="fc-container">
 		<form id="fc-filter" class="fc-filter__form" method="get" action="<?php echo esc_url($archive); ?>" role="search">

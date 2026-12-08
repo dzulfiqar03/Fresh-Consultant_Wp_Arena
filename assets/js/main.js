@@ -336,4 +336,68 @@
 
 		show(0, false);
 	});
+
+	document.addEventListener('DOMContentLoaded', () => {
+		const scrollBtn = document.querySelector('.fc-hero__scroll');
+		if (!scrollBtn) return;
+
+		const downIcon = scrollBtn.querySelector('.is-down');
+		const upIcon = scrollBtn.querySelector('.is-up');
+		const scrollThreshold = 100;
+
+		const updateScrollIcon = () => {
+			const isScrolled = window.scrollY > scrollThreshold;
+
+			if (downIcon) downIcon.style.display = isScrolled ? 'none' : '';
+			if (upIcon) upIcon.style.display = isScrolled ? '' : 'none';
+
+			if (isScrolled) {
+				scrollBtn.setAttribute('href', '#top');
+				scrollBtn.setAttribute('aria-label', 'Kembali ke atas');
+			} else {
+				scrollBtn.setAttribute('href', '#fc-filter');
+				scrollBtn.setAttribute('aria-label', 'Lanjut ke pencarian pelatihan');
+			}
+		};
+
+		window.addEventListener('scroll', updateScrollIcon, {
+			passive: true
+		});
+		updateScrollIcon();
+
+		const slides = document.querySelectorAll('.fc-hero .slide');
+		const totalSlides = slides.length;
+		let currentSlide = 0;
+
+		if (totalSlides <= 1) return;
+
+		const showSlide = (index) => {
+			currentSlide = index;
+			slides.forEach((slide, i) => {
+				slide.style.opacity = i === currentSlide ? '1' : '0';
+				slide.style.zIndex = i === currentSlide ? '10' : '0';
+			});
+		};
+
+		const nextSlide = () => {
+			currentSlide = (currentSlide + 1) % totalSlides;
+			showSlide(currentSlide);
+		};
+
+		setInterval(nextSlide, 5000);
+	});
+
+	const headerBg = document.querySelector('.site-header__bg');
+	if (headerBg) {
+		const updateHeaderProgress = () => {
+			const scrollTop = window.scrollY || document.documentElement.scrollTop;
+			const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+			const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+			headerBg.style.transform = `scaleX(${progress})`;
+		};
+		window.addEventListener('scroll', updateHeaderProgress);
+		window.addEventListener('resize', updateHeaderProgress);
+		updateHeaderProgress();
+	}
+
 })();
