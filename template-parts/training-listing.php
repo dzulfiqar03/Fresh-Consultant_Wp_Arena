@@ -5,7 +5,6 @@ if (!defined('ABSPATH')) {
 }
 $f = fc_get_filters();
 $archive = get_post_type_archive_link('pelatihan');
-$hero_img = fc_asset_exists('images/hero-training.jpg') ? fc_asset('images/hero-training.jpg') : '';
 $cats = get_terms(['taxonomy' => 'kategori_pelatihan', 'hide_empty' => true]);
 $cities = fc_cities();
 
@@ -16,13 +15,98 @@ if ($f['sertifikasi'] !== 'non') {
 if ($f['sertifikasi'] !== 'sert') {
 	$sections[] = ['id' => 'non-sertifikasi', 'title' => 'Non Sertifikasi', 'cert' => false, 'param' => 'pg_non', 'soft' => true];
 }
+
+$currentSlide = 0;
 ?>
-<section class="fc-hero" <?php echo $hero_img ? 'style="--hero-img:url(' . esc_url($hero_img) . ')"' : ''; ?>>
-	<div class="fc-container fc-hero__inner">
-		<p class="fc-hero__eyebrow">Program Pelatihan</p>
-		<h1 class="fc-hero__title">Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional</h1>
-	</div>
+
+<section class="fc-hero">
+	<?php
+	$slides = [
+		[
+			'image' => 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=2070',
+			'title' => 'Budaya K3 & Safety First',
+			'desc' => 'Mengutamakan keselamatan dan kesehatan kerja di setiap aktivitas operasional.'
+		],
+		[
+			'image' => 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070',
+			'title' => 'Pembinaan & Pelatihan HSE',
+			'desc' => 'Peningkatan kompetensi, safety briefing, dan kesiapsiagaan tanggap darurat.'
+		],
+		[
+			'image' => 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=2070',
+			'title' => 'Inspeksi & Pengendalian Risiko',
+			'desc' => 'Identifikasi bahaya, kepatuhan APD, dan pemantauan lingkungan kerja berkelanjutan.'
+		]
+	];
+	?>
+
+
+	<?php foreach ($slides as $index => $slide): ?>
+		<div class="slide" style="background-image: url('<?php echo esc_url($slide['image']); ?>'); opacity: <?php echo $index === 0 ? '1' : '0'; ?>; z-index: <?php echo $index === 0 ? '10' : '0'; ?>;">
+			<div class="fc-container fc-hero__inner">
+				<p class="fc-hero__eyebrow"><?php echo esc_html($slide['title']); ?></p>
+				<h1 class="fc-hero__title"><?php echo esc_html($slide['desc']); ?></h1>
+			</div>
+		</div>
+	<?php endforeach; ?>
 </section>
+
+<style>
+	.fc-hero {
+		position: relative;
+		width: 100%;
+		min-height: 500px;
+		overflow: hidden;
+	}
+	.fc-hero .slide {
+		position: absolute;
+		inset: 0;
+		background-size: cover;
+		background-position: center;
+		transition: opacity 0.5s ease-in-out;
+		display: flex;
+		align-items: center;
+	}
+	.fc-hero .slide::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: rgba(0, 0, 0, 0.45);
+		z-index: 1;
+	}
+	.fc-hero__inner {
+		position: relative;
+		z-index: 2;
+		color: #fff;
+		padding: 2rem;
+	}
+</style>
+
+<script>
+	document.addEventListener('DOMContentLoaded', () => {
+		const slides = document.querySelectorAll('.fc-hero .slide');
+		const totalSlides = slides.length;
+		let currentSlide = 0;
+
+		if (totalSlides <= 1) return;
+
+		const showSlide = (index) => {
+			currentSlide = index;
+			slides.forEach((slide, i) => {
+				slide.style.opacity = i === currentSlide ? '1' : '0';
+				slide.style.zIndex = i === currentSlide ? '10' : '0';
+			});
+		};
+
+		const nextSlide = () => {
+			currentSlide = (currentSlide + 1) % totalSlides;
+			showSlide(currentSlide);
+		};
+
+		setInterval(nextSlide, 5000);
+	});
+</script>
+
 
 <section class="fc-filter">
 	<div class="fc-container">
