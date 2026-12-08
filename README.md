@@ -75,22 +75,22 @@ assets/{css,js,images}  # CSS, JS, logo & placeholder SVG
 
 ## Penggunaan AI
 
-> Sesuai aturan tes: bagian mana yang dibantu AI dan apa yang saya perbaiki sendiri.
-
 **Alat:** Claude (Anthropic), lewat chat. Saya memberikan soal dan tiga gambar desain; Claude menghasilkan draf awal seluruh tema.
 
 | Bagian | Dibantu AI | Yang saya periksa / perbaiki sendiri |
 |---|---|---|
-| Struktur tema, `functions.php`, CPT, taksonomi, meta box | Draf lengkap dari Claude | _isi setelah Anda menguji_ |
-| Template: daftar pelatihan, detail, pendaftaran | Draf lengkap dari Claude, mengikuti 3 gambar desain | _isi_ |
-| Query filter, pencarian, pagination | Draf dari Claude (termasuk keputusan memakai `q` bukan `s`) | _isi_ |
-| CSS responsif dan animasi | Draf dari Claude | _isi: penyesuaian jarak/warna terhadap desain_ |
-| JavaScript (menu, tab, akordeon, validasi, wizard, toast) | Draf dari Claude | _isi_ |
-| Handler form AJAX, validasi server, email | Draf dari Claude | _isi_ |
-| Data contoh dan isi teks pelatihan | Teks dari desain, variasi data dibuat Claude | _isi_ |
-| Logo/ikon/placeholder gambar | SVG sederhana buatan Claude (bukan aset asli) | _isi: aset asli yang dipasang_ |
-| README | Draf dari Claude | _isi_ |
+| Struktur tema, `functions.php`, CPT, taksonomi, meta box | Draf lengkap dari Claude | Website bisa digunakan |
+| Template: daftar pelatihan, detail, pendaftaran | Draf lengkap dari Claude, mengikuti 3 gambar desain | Hero Layout Berbasis Carousel |
+| Query filter, pencarian, pagination | Draf dari Claude (termasuk keputusan memakai `q` bukan `s`) | - |
+| CSS responsif dan animasi | Draf dari Claude | Penyesuaian Warna, Hero Layout |
+| JavaScript (menu, tab, akordeon, validasi, wizard, toast) | Draf dari Claude | Penyesuaian Perubahan Template (Salah satu section) |
+| Handler form AJAX, validasi server, email | Draf dari Claude | - |
+| Data contoh dan isi teks pelatihan | Teks dari desain, variasi data dibuat Claude | Penyesuaian Data Hero Carousel |
+| Logo/ikon/placeholder gambar | SVG sederhana buatan Claude (bukan aset asli) | Penyesuaian Gambar dari Open Sources |
+| README | Draf dari Claude | Penyesuaian Draft dan Pengerjaan |
 
 **Pengujian yang sudah dilakukan saat pembuatan (oleh AI di lingkungan sandbox, tanpa WordPress):** `php -l` pada semua berkas PHP, `node --check` pada JavaScript, dan uji skrip kecil untuk fungsi format tanggal dan parser modul/jadwal.
 
-**Pengujian dan perbaikan oleh saya:** _tulis di sini hal yang benar-benar Anda uji (browser, ukuran layar, pengiriman form, email) dan bug yang Anda temukan serta perbaiki. Biarkan riwayat commit menunjukkan perbaikan tersebut._
+**Pengujian dan perbaikan oleh saya:** 
+ - Penyesuaian dan Percobaan Wordpress pada Perangkat sendiri
+ - Penyesuaian Header yang memiliki layout yang terdistraksi (Tombolnya Double)
